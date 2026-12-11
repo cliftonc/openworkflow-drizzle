@@ -1215,11 +1215,13 @@ export class BackendDrizzlePg implements Backend {
 
 /**
  * A JSON value as a jsonb parameter, keeping null and undefined as SQL NULL.
+ * The parameter is bound as text: postgres.js infers a bare `$1::jsonb`
+ * parameter as jsonb and, from drizzle-orm 1.0, JSON-encodes the string again.
  * @param value - Value to store
  * @returns SQL fragment
  */
 function jsonb(value: unknown): SQL {
-  return sql`${toJSON(value)}::jsonb`;
+  return sql`${toJSON(value)}::text::jsonb`;
 }
 
 /**

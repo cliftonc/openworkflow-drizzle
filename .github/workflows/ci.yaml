@@ -43,7 +43,6 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      # until an openworkflow release has `openworkflow/backend` and
-      # `openworkflow/testing`, build it from the fork branch
-      - run: sh scripts/link-openworkflow.sh ${{ matrix.drizzle == 'rc' && 'drizzle-orm@rc drizzle-kit@rc' || '' }}
+      - if: matrix.drizzle == 'rc'
+        run: npm install --no-save drizzle-orm@rc drizzle-kit@rc
       - run: npm run ci

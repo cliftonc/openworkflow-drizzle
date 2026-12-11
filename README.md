@@ -174,9 +174,9 @@ index uses.
 
 ## Checking Your Driver
 
-CI runs OpenWorkflow's backend test suite on libsql and postgres.js. To check
-another driver, run the same suite in your own tests with
-`openworkflow/testing` (requires [Vitest](https://vitest.dev)):
+CI runs OpenWorkflow's backend test suite on libsql, postgres.js and
+node-postgres. To check another driver, run the same suite in your own tests
+with `openworkflow/testing` (requires [Vitest](https://vitest.dev)):
 
 ```ts
 import { db, tables } from "./db";
@@ -198,9 +198,9 @@ each other's runs.
 
 ## Supported Versions
 
-| openworkflow-drizzle | openworkflow                      | drizzle-orm   |
-| -------------------- | --------------------------------- | ------------- |
-| 0.1.x                | the first release with `/backend` | `>=0.45.0 <2` |
+| openworkflow-drizzle | openworkflow       | drizzle-orm   |
+| -------------------- | ------------------ | ------------- |
+| 0.1.x                | `>=0.12.0 <0.13.0` | `>=0.45.0 <2` |
 
 ## Development
 

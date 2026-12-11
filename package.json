@@ -38,7 +38,6 @@
     "clean": "rm -rf dist",
     "format": "prettier --check .",
     "format:fix": "prettier --write .",
-    "link:openworkflow": "sh scripts/link-openworkflow.sh",
     "lint": "oxlint .",
     "prepublishOnly": "npm run build",
     "test": "vitest run",
@@ -50,10 +49,12 @@
     "@tsconfig/node22": "^22",
     "@tsconfig/strictest": "^2.0.8",
     "@types/node": "^24",
+    "@types/pg": "^8.23.1",
     "drizzle-kit": "^0.31.11",
     "drizzle-orm": "^0.45.4",
-    "openworkflow": "0.11.0",
+    "openworkflow": "^0.12.0",
     "oxlint": "^1.87.0",
+    "pg": "^8.23.1",
     "postgres": "^3.4.9",
     "prettier": "^3.9.9",
     "prettier-plugin-packagejson": "^3.0.2",
@@ -62,7 +63,7 @@
   },
   "peerDependencies": {
     "drizzle-orm": ">=0.45.0 <2",
-    "openworkflow": ">=0.11.0 <0.13.0"
+    "openworkflow": ">=0.12.0 <0.13.0"
   },
   "engines": {
     "node": ">=22.22.0"
