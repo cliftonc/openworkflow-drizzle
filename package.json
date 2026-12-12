@@ -1,6 +1,6 @@
 {
   "name": "openworkflow-drizzle",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Drizzle ORM backend for OpenWorkflow: run durable workflows in your existing SQLite or PostgreSQL database, with your own driver and migrations",
   "keywords": [
     "drizzle",
