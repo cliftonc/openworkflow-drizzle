@@ -221,6 +221,17 @@ it in place of the npm version. To test on the Drizzle 1.0 release candidate,
 pass it the packages to install alongside:
 `sh scripts/link-openworkflow.sh drizzle-orm@rc drizzle-kit@rc`.
 
+### Releasing
+
+Publishing a GitHub Release publishes to npm
+(`.github/workflows/publish.yaml`), through npm trusted publishing: no token
+secret, and the package carries provenance. Bump the version
+(`npm version <patch|minor|major> --no-git-tag-version`), commit and push, then
+create a release whose tag matches it with a `v` prefix:
+`gh release create v0.2.0 --generate-notes`. The workflow fails if they differ,
+runs `npm run ci`, and publishes a prerelease version (`0.2.0-rc.1`) under the
+`next` dist-tag.
+
 ## License
 
 MIT, except for code adapted from OpenWorkflow (see below).
